@@ -11,24 +11,25 @@ export default function VenuesStrip({ fights, onOpenVenue }: VenuesStripProps) {
   return (
     <section
       id="lieux-villeurbanne"
-      className="mb-3 scroll-mt-14 border border-[#D4D4D8] bg-white"
+      className="scroll-mt-16 border border-[#D4D4D8] bg-white"
     >
-      <div className="flex items-center justify-between border-b border-[#D4D4D8] border-l-[3px] border-l-[#D94E1F] bg-[#F4F4F5] px-3 py-1.5">
-        <h2 className="font-condensed text-[15px] font-bold uppercase tracking-wider text-[#1F2328]">
-          Lieux des combats (Villeurbanne)
+      <div className="flex items-center justify-between border-b border-[#D4D4D8] border-l-[3px] border-l-[#D94E1F] bg-[#F4F4F5] px-4 py-2">
+        <h2 className="font-condensed text-[16px] font-bold uppercase tracking-wider text-[#1F2328]">
+          Lieux des combats à Villeurbanne
         </h2>
-        <span className="text-[11px] font-semibold text-[#52525B] tabular-nums">
-          4 secteurs homologués (69100)
+        <span className="text-[11px] font-semibold text-[#71717A] md:hidden">
+          Glisser &gt;
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 p-3 lg:grid-cols-4">
+      {/* Carrousel horizontal swipeable sur mobile, grille 4 colonnes sur desktop */}
+      <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto p-4 md:grid md:grid-cols-4 md:overflow-visible">
         {fights.map((fight) => (
           <button
             key={`strip-${fight.id}`}
             type="button"
             onClick={() => onOpenVenue(fight)}
-            className="group flex flex-col border border-[#D4D4D8] bg-[#FAFAFA] text-left transition-colors hover:border-[#1B5E9E] rounded-none"
+            className="group flex w-[78%] shrink-0 snap-start flex-col border border-[#D4D4D8] bg-[#FAFAFA] text-left transition-colors hover:border-[#1B5E9E] rounded-none sm:w-[46%] md:w-auto"
           >
             <div className="relative w-full border-b border-[#D4D4D8]">
               <FramedImage
@@ -49,32 +50,28 @@ export default function VenuesStrip({ fights, onOpenVenue }: VenuesStripProps) {
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col justify-between p-2">
+            <div className="flex flex-1 flex-col justify-between p-2.5">
               <div>
-                <div className="font-condensed text-[15px] font-bold uppercase leading-tight text-[#1B5E9E] group-hover:underline">
+                <div className="font-condensed text-[16px] font-bold uppercase leading-tight text-[#1B5E9E] group-hover:underline">
                   {fight.venue.replace(", Villeurbanne", "")}
                 </div>
-                <div className="mt-0.5 text-[11px] font-semibold text-[#52525B]">
+                <div className="mt-0.5 text-[11px] text-[#71717A]">
                   Villeurbanne (69100)
                 </div>
               </div>
 
-              <div className="mt-2 border-t border-[#E5E7EB] pt-1.5 text-[11px]">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[#71717A]">Discipline :</span>
+              <div className="mt-2.5 space-y-1 border-t border-[#E5E7EB] pt-2 text-[11.5px]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#71717A]">Discipline</span>
                   <span className="font-bold text-[#18181B]">
                     {fight.discipline}
                   </span>
                 </div>
-                <div className="mt-0.5 flex items-center justify-between gap-1">
-                  <span className="text-[#71717A]">Adversaire :</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#71717A]">Adversaire</span>
                   <span className="truncate font-semibold text-[#18181B]">
                     {fight.opponent}
                   </span>
-                </div>
-                <div className="mt-0.5 flex items-center justify-between gap-1 tabular-nums">
-                  <span className="text-[#71717A]">Date :</span>
-                  <span className="text-[#52525B]">{fight.date}</span>
                 </div>
               </div>
             </div>

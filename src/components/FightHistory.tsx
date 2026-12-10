@@ -38,18 +38,13 @@ export default function FightHistory({
   return (
     <section
       id="historique-combats"
-      className="mb-3 scroll-mt-14 border border-[#D4D4D8] bg-white"
+      className="scroll-mt-16 border border-[#D4D4D8] bg-white"
     >
-      {/* Barre d'en-tête + filtres */}
-      <div className="flex flex-col gap-2 border-b border-[#D4D4D8] border-l-[3px] border-l-[#D94E1F] bg-[#F4F4F5] px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="font-condensed text-[15px] font-bold uppercase tracking-wider text-[#1F2328]">
-            Historique des Combats (Fight History)
-          </h2>
-          <p className="text-[11px] text-[#52525B] tabular-nums">
-            Affichage : {filteredFights.length} sur {fights.length} combats homologués (Villeurbanne)
-          </p>
-        </div>
+      {/* En-tête + filtres */}
+      <div className="flex flex-col gap-2.5 border-b border-[#D4D4D8] border-l-[3px] border-l-[#D94E1F] bg-[#F4F4F5] px-4 py-2 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="font-condensed text-[16px] font-bold uppercase tracking-wider text-[#1F2328]">
+          Historique des combats
+        </h2>
 
         <div
           role="group"
@@ -76,17 +71,17 @@ export default function FightHistory({
         </div>
       </div>
 
-      {/* Vue Desktop : Tableau haute densité */}
+      {/* Vue Desktop : Tableau sobre et lisible */}
       <div className="hidden md:block">
-        <table className="w-full border-collapse text-left text-[12px]">
+        <table className="w-full border-collapse text-left text-[12.5px]">
           <thead>
             <tr className="border-b border-[#D4D4D8] bg-[#FAFAFA] text-[11px] font-bold uppercase tracking-wider text-[#52525B]">
-              <th className="w-[74px] px-2.5 py-2">Résultat</th>
-              <th className="px-2.5 py-2">Adversaire</th>
-              <th className="px-2.5 py-2">Événement</th>
-              <th className="px-2.5 py-2">Méthode</th>
-              <th className="w-[104px] px-2.5 py-2">Discipline</th>
-              <th className="w-[215px] px-2.5 py-2">Lieu</th>
+              <th className="w-[82px] px-4 py-2.5">Résultat</th>
+              <th className="px-3 py-2.5">Adversaire</th>
+              <th className="px-3 py-2.5">Événement</th>
+              <th className="w-[118px] px-3 py-2.5">Discipline</th>
+              <th className="px-3 py-2.5">Méthode</th>
+              <th className="w-[235px] px-4 py-2.5">Lieu</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#E5E7EB]">
@@ -99,13 +94,13 @@ export default function FightHistory({
                   className={`transition-colors ${
                     isHighlighted
                       ? "bg-[#FEF3C7] ring-1 ring-inset ring-[#D94E1F]"
-                      : "hover:bg-[#F9FAFB]"
+                      : "hover:bg-[#FAFAFA]"
                   }`}
                 >
                   {/* Résultat */}
-                  <td className="px-2.5 py-2.5 align-middle">
+                  <td className="px-4 py-3 align-middle">
                     <span
-                      className={`inline-flex w-[52px] items-center justify-center py-1 text-[11px] font-extrabold uppercase tracking-wider text-white rounded-none ${
+                      className={`inline-flex w-[54px] items-center justify-center py-1 text-[11px] font-extrabold uppercase tracking-wider text-white rounded-none ${
                         fight.result === "WIN" ? "bg-[#2E7D32]" : "bg-[#B91C1C]"
                       }`}
                     >
@@ -114,7 +109,7 @@ export default function FightHistory({
                   </td>
 
                   {/* Adversaire */}
-                  <td className="px-2.5 py-2.5 align-middle">
+                  <td className="px-3 py-3 align-middle">
                     <button
                       type="button"
                       onClick={() => onSelectOpponent(fight.id)}
@@ -122,13 +117,13 @@ export default function FightHistory({
                     >
                       {fight.opponent}
                     </button>
-                    <div className="text-[11px] text-[#71717A] tabular-nums">
-                      Bilan : {fight.opponentRecordAtBout}
+                    <div className="mt-0.5 text-[11px] text-[#71717A] tabular-nums">
+                      {fight.date}
                     </div>
                   </td>
 
-                  {/* Événement + Date */}
-                  <td className="px-2.5 py-2.5 align-middle">
+                  {/* Événement */}
+                  <td className="px-3 py-3 align-middle">
                     <button
                       type="button"
                       onClick={() => onOpenVenue(fight)}
@@ -136,48 +131,45 @@ export default function FightHistory({
                     >
                       {fight.event}
                     </button>
-                    <div className="text-[11px] font-medium text-[#52525B] tabular-nums">
-                      {fight.date}
-                    </div>
-                  </td>
-
-                  {/* Méthode */}
-                  <td className="px-2.5 py-2.5 align-middle">
-                    <div className="font-semibold text-[#18181B]">
-                      {fight.methodType}
-                    </div>
-                    <div className="text-[11px] text-[#52525B] tabular-nums">
-                      (3 rounds)
-                    </div>
                   </td>
 
                   {/* Discipline */}
-                  <td className="px-2.5 py-2.5 align-middle">
+                  <td className="px-3 py-3 align-middle">
                     <span className="inline-block border border-[#D4D4D8] bg-[#F4F4F5] px-2 py-0.5 text-[11px] font-bold text-[#27272A]">
                       {fight.discipline}
                     </span>
                   </td>
 
+                  {/* Méthode */}
+                  <td className="px-3 py-3 align-middle">
+                    <div className="font-semibold text-[#18181B]">
+                      {fight.methodType}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-[#71717A] tabular-nums">
+                      (3 rounds)
+                    </div>
+                  </td>
+
                   {/* Lieu + Miniature cliquable */}
-                  <td className="px-2.5 py-2.5 align-middle">
+                  <td className="px-4 py-3 align-middle">
                     <button
                       type="button"
                       onClick={() => onOpenVenue(fight)}
-                      title={`Voir la photo du lieu : ${fight.venue}`}
-                      className="group flex w-full items-center gap-2 text-left"
+                      title={`Voir la photo : ${fight.venue}`}
+                      className="group flex w-full items-center gap-2.5 text-left"
                     >
                       <FramedImage
                         src={fight.venueImage}
                         alt={fight.venue}
                         crop={fight.venueImageCrop}
-                        className="h-[40px] w-[64px] shrink-0 border border-[#A1A1AA] group-hover:border-[#1B5E9E]"
+                        className="h-[42px] w-[66px] shrink-0 border border-[#A1A1AA] group-hover:border-[#1B5E9E]"
                       />
                       <div className="min-w-0">
                         <div className="truncate font-semibold text-[#1B5E9E] group-hover:underline">
                           {fight.venue}
                         </div>
-                        <div className="text-[10px] font-semibold uppercase tracking-wide text-[#71717A]">
-                          Voir photo [+]
+                        <div className="mt-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-[#71717A]">
+                          Voir photo
                         </div>
                       </div>
                     </button>
@@ -189,7 +181,7 @@ export default function FightHistory({
         </table>
       </div>
 
-      {/* Vue Mobile : Empilement dense sans débordement horizontal */}
+      {/* Vue Mobile : Cartes empilées aérées et sans débordement */}
       <div className="divide-y divide-[#D4D4D8] md:hidden">
         {filteredFights.map((fight) => {
           const isHighlighted = highlightedFightId === fight.id;
@@ -197,16 +189,16 @@ export default function FightHistory({
             <div
               key={`mob-${fight.id}`}
               id={`fight-card-${fight.id}`}
-              className={`p-3 ${
+              className={`p-4 ${
                 isHighlighted
                   ? "border-l-4 border-l-[#D94E1F] bg-[#FEF3C7]"
                   : "bg-white"
               }`}
             >
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
                   <span
-                    className={`inline-flex w-[50px] items-center justify-center py-0.5 text-[11px] font-extrabold uppercase text-white rounded-none ${
+                    className={`inline-flex w-[52px] items-center justify-center py-1 text-[11px] font-extrabold uppercase text-white rounded-none ${
                       fight.result === "WIN" ? "bg-[#2E7D32]" : "bg-[#B91C1C]"
                     }`}
                   >
@@ -215,63 +207,55 @@ export default function FightHistory({
                   <button
                     type="button"
                     onClick={() => onSelectOpponent(fight.id)}
-                    className="text-[13px] font-bold text-[#1B5E9E] hover:underline"
+                    className="text-[14px] font-bold text-[#1B5E9E] hover:underline"
                   >
                     {fight.opponent}
                   </button>
                 </div>
-                <span className="border border-[#D4D4D8] bg-[#F4F4F5] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#27272A]">
+
+                <span className="shrink-0 border border-[#D4D4D8] bg-[#F4F4F5] px-2 py-0.5 text-[11px] font-bold text-[#27272A]">
                   {fight.discipline}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-1 border-t border-[#E5E7EB] pt-2 text-[12px]">
-                <div className="flex justify-between gap-2">
-                  <span className="font-semibold text-[#71717A]">Événement :</span>
-                  <button
-                    type="button"
-                    onClick={() => onOpenVenue(fight)}
-                    className="text-right font-semibold text-[#1B5E9E] hover:underline"
-                  >
+              <div className="mt-3 space-y-1.5 border-t border-[#E5E7EB] pt-2.5 text-[12.5px]">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[#71717A]">Événement</span>
+                  <span className="text-right font-semibold text-[#18181B]">
                     {fight.event}
-                  </button>
-                </div>
-                <div className="flex justify-between gap-2 tabular-nums">
-                  <span className="font-semibold text-[#71717A]">Date :</span>
-                  <span className="text-right font-medium text-[#18181B]">
-                    {fight.date}
                   </span>
                 </div>
-                <div className="flex justify-between gap-2 tabular-nums">
-                  <span className="font-semibold text-[#71717A]">Méthode :</span>
+                <div className="flex items-baseline justify-between gap-3 tabular-nums">
+                  <span className="text-[#71717A]">Méthode</span>
                   <span className="text-right font-semibold text-[#18181B]">
                     {fight.method}
                   </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 tabular-nums">
+                  <span className="text-[#71717A]">Date</span>
+                  <span className="text-right text-[#52525B]">{fight.date}</span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => onOpenVenue(fight)}
-                className="group mt-2.5 flex w-full items-center gap-2.5 border border-[#D4D4D8] bg-[#FAFAFA] p-1.5 text-left hover:border-[#1B5E9E]"
+                className="group mt-3 flex w-full items-center gap-3 border border-[#D4D4D8] bg-[#FAFAFA] p-2 text-left hover:border-[#1B5E9E]"
               >
                 <FramedImage
                   src={fight.venueImage}
                   alt={fight.venue}
                   crop={fight.venueImageCrop}
-                  className="h-[44px] w-[70px] shrink-0 border border-[#A1A1AA]"
+                  className="h-[46px] w-[74px] shrink-0 border border-[#A1A1AA]"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[12px] font-bold text-[#1B5E9E] group-hover:underline">
+                  <div className="truncate text-[12.5px] font-bold text-[#1B5E9E] group-hover:underline">
                     {fight.venue}
                   </div>
-                  <div className="truncate text-[11px] text-[#52525B]">
-                    {fight.neighborhood}
+                  <div className="mt-0.5 text-[11px] text-[#71717A]">
+                    Cliquer pour agrandir
                   </div>
                 </div>
-                <span className="shrink-0 border border-[#D4D4D8] bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#1F2328]">
-                  Photo
-                </span>
               </button>
             </div>
           );

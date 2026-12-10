@@ -5,10 +5,9 @@ import { fighterData, type FightEntry } from "@/data/fighter";
 import Navbar from "@/components/Navbar";
 import FighterHeader from "@/components/FighterHeader";
 import FighterDetails from "@/components/FighterDetails";
-import RecordBreakdown from "@/components/RecordBreakdown";
 import FightHistory, { type DisciplineFilter } from "@/components/FightHistory";
+import RecordBreakdown from "@/components/RecordBreakdown";
 import VenuesStrip from "@/components/VenuesStrip";
-import FighterSidebar from "@/components/FighterSidebar";
 import VenueModal from "@/components/VenueModal";
 import Footer from "@/components/Footer";
 
@@ -36,10 +35,6 @@ export default function HomePage() {
     });
   }, []);
 
-  const handleClearHighlight = useCallback(() => {
-    setHighlightedFightId(null);
-  }, []);
-
   return (
     <div className="flex min-h-screen flex-col bg-[#EFEFEF] text-[#18181B]">
       <Navbar
@@ -47,36 +42,22 @@ export default function HomePage() {
         onSelectVenue={(fight) => setSelectedVenueFight(fight)}
       />
 
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-3 pt-3">
+      <main className="mx-auto flex w-full max-w-[960px] flex-1 flex-col gap-6 px-4 py-6 sm:gap-7 sm:px-6">
         <FighterHeader fighter={fighterData} />
-
-        {/* Organisation desktop ~70% colonne principale / ~30% barre latérale droite */}
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:items-start">
-          <div>
-            <FighterDetails details={fighterData.details} />
-            <RecordBreakdown breakdown={fighterData.breakdown} />
-            <FightHistory
-              fights={fighterData.fights}
-              activeFilter={disciplineFilter}
-              onFilterChange={setDisciplineFilter}
-              highlightedFightId={highlightedFightId}
-              onSelectOpponent={handleHighlightFight}
-              onOpenVenue={(fight) => setSelectedVenueFight(fight)}
-            />
-            <VenuesStrip
-              fights={fighterData.fights}
-              onOpenVenue={(fight) => setSelectedVenueFight(fight)}
-            />
-          </div>
-
-          <FighterSidebar
-            fighter={fighterData}
-            highlightedFightId={highlightedFightId}
-            onHighlightFight={handleHighlightFight}
-            onClearHighlight={handleClearHighlight}
-            onOpenVenue={(fight) => setSelectedVenueFight(fight)}
-          />
-        </div>
+        <FighterDetails details={fighterData.details} />
+        <FightHistory
+          fights={fighterData.fights}
+          activeFilter={disciplineFilter}
+          onFilterChange={setDisciplineFilter}
+          highlightedFightId={highlightedFightId}
+          onSelectOpponent={handleHighlightFight}
+          onOpenVenue={(fight) => setSelectedVenueFight(fight)}
+        />
+        <RecordBreakdown breakdown={fighterData.breakdown} />
+        <VenuesStrip
+          fights={fighterData.fights}
+          onOpenVenue={(fight) => setSelectedVenueFight(fight)}
+        />
       </main>
 
       <Footer />

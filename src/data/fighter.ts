@@ -46,12 +46,10 @@ export interface BreakdownCategory {
 
 export interface FighterProfile {
   id: string;
-  registryCode: string;
   name: string;
   country: string;
   city: string;
   postalCode: string;
-  locationLabel: string;
   status: string;
   portraitImage: string;
   portraitCrop: ImageCropViewport;
@@ -60,10 +58,6 @@ export interface FighterProfile {
     losses: number;
     draws: number;
     formatted: string;
-    winRate: string;
-    finishRate: string;
-    decisionRate: string;
-    totalRounds: number;
     currentStreak: string;
   };
   disciplines: Discipline[];
@@ -79,12 +73,10 @@ export interface FighterProfile {
 
 export const fighterData: FighterProfile = {
   id: "khalil-abdelmoula",
-  registryCode: "PAF-FR-69100-041",
   name: "Khalil Abdelmoula",
   country: "France",
   city: "Villeurbanne",
   postalCode: "69100",
-  locationLabel: "Villeurbanne, France",
   status: "Actif (Circuit régional Villeurbanne)",
   portraitImage: "/images/khalil.jpg",
   portraitCrop: {
@@ -98,17 +90,13 @@ export const fighterData: FighterProfile = {
     losses: 3,
     draws: 0,
     formatted: "1-3-0",
-    winRate: "25.0%",
-    finishRate: "0.0%",
-    decisionRate: "100.0%",
-    totalRounds: 12,
     currentStreak: "3 défaites consécutives",
   },
   disciplines: ["Kickboxing", "Muay Thaï"],
   details: [
     { label: "Nom complet", value: "Khalil Abdelmoula" },
     {
-      label: "Bilan Pro / Amateur",
+      label: "Bilan",
       value: "1-3-0 (100% décisions)",
       isTabular: true,
     },
@@ -116,10 +104,10 @@ export const fighterData: FighterProfile = {
     { label: "Poids", value: "75 kg", isTabular: true },
     { label: "Allonge", value: "1m80", isTabular: true },
     { label: "Pied fort", value: "Aucun" },
-    { label: "Disciplines", value: "Kickboxing / Muay Thaï" },
     { label: "Palmarès", value: "Année de césure" },
     { label: "Échec notable", value: "Pas d'alternance" },
-    { label: "Localisation", value: "Villeurbanne (69100)", isTabular: true },
+    { label: "Disciplines", value: "Kickboxing / Muay Thaï" },
+    { label: "Ville", value: "Villeurbanne (69100)", isTabular: true },
   ],
   breakdown: {
     winsTotal: 1,

@@ -82,18 +82,13 @@ export default function Navbar({ onSelectFight, onSelectVenue }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-[#D94E1F] bg-[#1F2328] text-white">
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-3 py-2 md:h-11 md:flex-row md:items-center md:justify-between md:py-0">
+      <div className="mx-auto flex max-w-[960px] flex-col gap-2.5 px-4 py-2.5 sm:px-6 md:h-12 md:flex-row md:items-center md:justify-between md:py-0">
         <div className="flex items-center justify-between gap-6">
           <a
             href="#top"
-            className="flex items-baseline gap-1.5 tracking-tight text-white no-underline"
+            className="font-condensed text-[23px] font-extrabold uppercase leading-none tracking-wider text-white no-underline"
           >
-            <span className="font-condensed text-[22px] font-extrabold uppercase leading-none tracking-wider text-white">
-              PAF<span className="text-[#D94E1F]">OLOGY</span>
-            </span>
-            <span className="hidden border-l border-[#3F4650] pl-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#9CA3AF] sm:inline">
-              REGISTRE COMBAT
-            </span>
+            PAF<span className="text-[#D94E1F]">OLOGY</span>
           </a>
 
           <nav aria-label="Navigation principale" className="flex items-center">
@@ -116,7 +111,7 @@ export default function Navbar({ onSelectFight, onSelectVenue }: NavbarProps) {
           </nav>
         </div>
 
-        <div ref={containerRef} className="relative w-full md:w-[270px]">
+        <div ref={containerRef} className="relative w-full md:w-[250px]">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -174,17 +169,15 @@ export default function Navbar({ onSelectFight, onSelectVenue }: NavbarProps) {
 
           {isOpen && (
             <div className="absolute right-0 left-0 z-50 mt-0.5 border border-[#1F2328] bg-white text-[#18181B] rounded-none md:left-auto md:w-[340px]">
-              <div className="border-b border-[#E5E7EB] bg-[#F4F4F5] px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#52525B]">
-                 Index Base de Données ({filtered.length})
+              <div className="border-b border-[#E5E7EB] bg-[#F4F4F5] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#52525B]">
+                Résultats ({filtered.length})
               </div>
               {filtered.length === 0 ? (
                 <div className="px-2.5 py-2 text-[12px] text-[#52525B]">
-                  Aucune entrée pour &laquo; {query} &raquo;. Référence unique :{" "}
+                  Aucun résultat pour &laquo; {query} &raquo;.{" "}
                   <button
                     type="button"
-                    onClick={() => {
-                      setQuery("Khalil Abdelmoula");
-                    }}
+                    onClick={() => setQuery("Khalil Abdelmoula")}
                     className="font-semibold text-[#1B5E9E] hover:underline"
                   >
                     Khalil Abdelmoula (1-3-0)
